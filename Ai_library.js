@@ -928,7 +928,7 @@ function updateDetailPanel(key){
                     <div class="info-row"><strong>배경</strong><span id="infoBackground">${item.background || '-'}</span></div>
                     <div class="info-row"><strong>생성부서</strong><span id="infoTeam">${item.team || '-'}</span></div>
                     <div class="info-row"><strong>생성일</strong><span id="infoCreated">${item.created || '-'}</span></div>
-                    <div class="info-row full"><div class="info-row-head"><strong>이미지 경로</strong><button type="button" class="path-copy-btn" id="infoLinkCopyBtn" onclick="copyImagePath()">경로 복사</button></div><span id="infoLink">${item.link || '-'}</span></div>              
+                    <div class="info-row full"><div class="info-row-head"><strong>이미지 경로</strong><button type="button" class="path-copy-btn" id="infoLinkCopyBtn" title="경로 복사" aria-label="경로 복사" onclick="copyImagePath()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><span id="infoLink">${item.link || '-'}</span></div>              
                     <div class="info-row full performance"><strong>활용 내용</strong><span id="infoUsedIn">${item.usedIn || '-'}</span></div>
                     <div class="info-row full performance"><strong>참고사항</strong><span id="infoReaction">${item.reaction || '-'}</span></div>
                 </div>
@@ -1451,7 +1451,7 @@ function copyImagePath() {
         customAlert('복사할 이미지 경로가 없습니다.');
         return;
     }
-    const done = () => customAlert('이미지 경로가 클립보드에 복사되었습니다.');
+    const done = () => customAlert('경로가 복사되었습니다.');
     const fallback = () => {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -1473,7 +1473,7 @@ function copyImagePath() {
 function copyPrompt(){
     const text = document.getElementById('promptText').value;
     navigator.clipboard.writeText(text);
-    customAlert('프롬프트가 클립보드에 복사되었습니다.');
+    customAlert('프롬프트가 복사되었습니다.');
 }
 
 // 상세 패널이 열려 있는 상태로 창 크기가 바뀌는 경우(예: 데스크톱 앱 창을
@@ -2223,6 +2223,8 @@ function getDashboardRows(days) {
         });
 }
 
+// 문서(variation) 단위 목록을 groupId 기준으로 묶어, 대표 항목 1개 + 개수로 만든다.
+// (등록 현황은 "품번이 몇 건 등록됐는지"가 자연스러운 단위라 variation이 아닌 그룹으로 센다)
 function getDashboardGroupRows(days) {
     const rows = getDashboardRows(days);
     const seen = new Set();

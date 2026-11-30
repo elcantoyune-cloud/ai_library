@@ -670,25 +670,26 @@
         .info-row-head {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+            justify-content: flex-start;
+            gap: 6px;
         }
         .path-copy-btn {
-            height: 24px;
-            padding: 0 10px;
-            border: 1px solid #ddd;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            border: 0;
             border-radius: 6px;
-            background: #fff;
-            color: #555;
-            font-size: 11.5px;
-            font-weight: 600;
+            background: transparent;
+            color: #a3a3a8;
             cursor: pointer;
-            white-space: nowrap;
-            transition: background 0.2s, border-color 0.2s;
+            transition: background 0.2s, color 0.2s;
         }
         .path-copy-btn:hover {
-            background: #f3f3f3;
-            border-color: #ccc;
+            background: #ececec;
+            color: #111;
         }
 
         .info-row.performance {
@@ -2192,4 +2193,3 @@
     cursor: default;
     pointer-events: none;
 }
-
