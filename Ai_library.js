@@ -928,7 +928,7 @@ function updateDetailPanel(key){
                     <div class="info-row"><strong>배경</strong><span id="infoBackground">${item.background || '-'}</span></div>
                     <div class="info-row"><strong>생성부서</strong><span id="infoTeam">${item.team || '-'}</span></div>
                     <div class="info-row"><strong>생성일</strong><span id="infoCreated">${item.created || '-'}</span></div>
-                    <div class="info-row full"><strong>이미지 경로</strong><span id="infoLink">${item.link || '-'}</span></div>              
+                    <div class="info-row full"><div class="info-row-head"><strong>이미지 경로</strong><button type="button" class="path-copy-btn" id="infoLinkCopyBtn" onclick="copyImagePath()">경로 복사</button></div><span id="infoLink">${item.link || '-'}</span></div>              
                     <div class="info-row full performance"><strong>활용 내용</strong><span id="infoUsedIn">${item.usedIn || '-'}</span></div>
                     <div class="info-row full performance"><strong>참고사항</strong><span id="infoReaction">${item.reaction || '-'}</span></div>
                 </div>
@@ -1079,6 +1079,9 @@ function switchGroupCut(key) {
         const el = document.getElementById(elId);
         if (el) el.textContent = item[field] || '-';
     });
+
+    const pathCopyBtn = document.getElementById('infoLinkCopyBtn');
+    if (pathCopyBtn) pathCopyBtn.style.display = item.link ? '' : 'none';
 
     // 프롬프트 유무에 따라 박스 자체를 붙였다 뗐다 한다.
     // (다른 컷으로 전환하면서 프롬프트가 있는 컷 <-> 없는 컷을 오갈 수 있으므로
@@ -1438,6 +1441,33 @@ function showEmptyPanel() {
     document.body.style.overflow = '';
     const listEl = document.querySelector('.container');
     if (listEl) listEl.style.overflow = '';
+}
+
+// 이미지 경로 복사 (사내 http 환경 등 navigator.clipboard가 막힌 경우 대비 fallback 포함)
+function copyImagePath() {
+    const el = document.getElementById('infoLink');
+    const text = el ? el.textContent.trim() : '';
+    if (!text || text === '-') {
+        customAlert('복사할 이미지 경로가 없습니다.');
+        return;
+    }
+    const done = () => customAlert('이미지 경로가 클립보드에 복사되었습니다.');
+    const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { customAlert('복사에 실패했습니다. 경로를 직접 선택해 복사해주세요.'); }
+        document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+        fallback();
+    }
 }
 
 function copyPrompt(){
@@ -2193,8 +2223,6 @@ function getDashboardRows(days) {
         });
 }
 
-// 문서(variation) 단위 목록을 groupId 기준으로 묶어, 대표 항목 1개 + 개수로 만든다.
-// (등록 현황은 "품번이 몇 건 등록됐는지"가 자연스러운 단위라 variation이 아닌 그룹으로 센다)
 function getDashboardGroupRows(days) {
     const rows = getDashboardRows(days);
     const seen = new Set();
